@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>RUSTERA</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header id="chrome">
+  <div id="tabs" role="tablist"></div>
+  <nav id="toolbar">
+    <button data-cmd="back" data-title="back">←</button>
+    <button data-cmd="forward" data-title="forward">→</button>
+    <button id="reload" data-title="reload">⟳</button>
+    <button data-cmd="home" data-title="home">⌂</button>
+    <div id="omnibox">
+      <span id="security"></span>
+      <input id="address" type="text" spellcheck="false" autocomplete="off">
+      <span id="zoom"></span>
+      <button id="star" data-cmd="bookmark_toggle" data-title="bookmark">☆</button>
+    </div>
+    <button data-cmd="vault_fill" data-title="fillPassword">🔑</button>
+    <button data-page="ai" data-title="ai">✦</button>
+    <button data-page="tools" data-title="tools">🧰</button>
+    <button data-page="downloads" data-title="downloads">⤓</button>
+    <button id="menuButton" data-title="menu">☰</button>
+  </nav>
+  <div id="bar"></div>
+</header>
+<main id="page"></main>
+<div id="suggestions" hidden></div>
+<div id="menu" hidden></div>
+<div id="palette" hidden>
+  <div class="box">
+    <input id="paletteInput" type="text" spellcheck="false" autocomplete="off">
+    <div id="paletteList"></div>
+  </div>
+</div>
+<div id="toast" hidden></div>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

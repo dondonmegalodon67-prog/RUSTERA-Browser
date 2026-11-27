@@ -1,0 +1,12 @@
+[package]
+name = "rustera-browser"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+rustera-core = { path = "../rustera-core" }
+
+[target.'cfg(windows)'.dependencies]
+wry = { version = "0.57", features = ["devtools"] }
+tao = "0.35"
