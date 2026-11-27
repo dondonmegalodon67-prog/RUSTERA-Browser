@@ -1,0 +1,45 @@
+name: Windows build
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: rustera
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+          components: clippy
+      - name: Resolve dependencies
+        shell: pwsh
+        run: if (-not (Test-Path Cargo.lock)) { cargo generate-lockfile }
+      - name: Keep the resolved versions
+        uses: actions/upload-artifact@v4
+        with:
+          name: Cargo.lock
+          path: rustera/Cargo.lock
+      - name: Test
+        run: cargo test --workspace --locked
+      - name: Debug build
+        run: cargo build --locked --target x86_64-pc-windows-msvc
+      - name: Lint
+        run: cargo clippy --workspace --all-targets --locked --target x86_64-pc-windows-msvc
+      - name: Release build
+        run: cargo build --release --locked --target x86_64-pc-windows-msvc
+      - name: Package
+        shell: pwsh
+        run: ./installer/package.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RUSTERA-Browser-windows-x64
+          path: rustera/dist/out/*
+          if-no-files-found: error
